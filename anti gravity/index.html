@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnHub LMS - Modern Learning Management System</title>
+  <meta name="description" content="Manage coursework, assignments, quizzes, and track academic progress in one premium glassmorphism platform.">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="PixelSnow.css">
+  <link rel="stylesheet" href="LightRays.css">
+</head>
+<body data-theme="light">
+
+  <!-- ==========================================
+       Loading Screen
+       ========================================== -->
+  <div id="loading-screen">
+    <div class="loader-spinner">
+      <div class="loader-logo">LH</div>
+    </div>
+    <div class="loader-text">Loading LearnHub LMS...</div>
+  </div>
+
+  <!-- ==========================================
+       Navigation Bar
+       ========================================== -->
+  <header class="glass-navbar">
+    <div class="navbar-container">
+      <a href="#home" class="nav-brand">
+        <div class="nav-brand-logo">
+          <i data-lucide="graduation-cap"></i>
+        </div>
+        <span class="nav-brand-name">LearnHub LMS</span>
+      </a>
+
+      <!-- Hamburger toggle for mobile -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-menu" id="nav-menu-links">
+          <li><a href="#home" class="nav-item active">Home</a></li>
+          <li><a href="#courses" class="nav-item">Courses</a></li>
+          <li><a href="#about" class="nav-item">About</a></li>
+          <li><a href="#contact" class="nav-item">Contact</a></li>
+          <li><a href="#faq" class="nav-item">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- User Actions Panel (Session State Dependent) -->
+      <div class="nav-actions">
+        <!-- Guest Views: Login / Register -->
+        <div id="nav-guest-actions" style="display: flex; gap: 10px; align-items: center;">
+          <a href="#student-login" class="nav-item">Login</a>
+          <a href="#student-registration" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <!-- Authenticated Views: Dashboard Controls -->
+        <div id="nav-user-actions" style="display: none; gap: 16px; align-items: center;">
+          <!-- Theme Toggle -->
+          <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+            <i data-lucide="moon"></i>
+          </button>
+
+          <!-- Notifications button -->
+          <button class="icon-btn" id="notification-btn" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="badge" id="notif-count-badge">3</span>
+          </button>
+
+          <!-- Notification Dropdown Menu -->
+          <div class="dropdown-pane glass-card" id="notification-dropdown">
+            <div class="dropdown-header">
+              <h3>Notifications</h3>
+              <button class="dropdown-clear-btn" onclick="clearAllNotifications()">Clear All</button>
+            </div>
+            <div class="dropdown-list" id="notifications-list-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Profile drop menu -->
+          <div class="user-profile-menu" id="profile-menu-btn">
+            <div class="user-profile-avatar" id="user-profile-avatar-char">U</div>
+            <div style="display: flex; flex-direction: column;">
+              <span class="user-profile-name" id="user-profile-display-name">Username</span>
+              <span class="user-profile-role" id="user-profile-display-role">Role</span>
+            </div>
+            <i data-lucide="chevron-down" style="width: 14px; height: 14px; margin-left: 4px;"></i>
+          </div>
+
+          <!-- Profile Dropdown Pane -->
+          <div class="dropdown-pane glass-card" id="profile-dropdown">
+            <div class="dropdown-header">
+              <h3>My Profile</h3>
+            </div>
+            <div class="dropdown-list">
+              <a href="#analytics" class="dropdown-item">
+                <div class="dropdown-item-icon"><i data-lucide="bar-chart-2"></i></div>
+                <div class="dropdown-item-details"><span class="dropdown-item-title">Analytics Dashboard</span></div>
+              </a>
+              <a href="#home" class="dropdown-item" onclick="logoutUser()">
+                <div class="dropdown-item-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.1);"><i data-lucide="log-out"></i></div>
+                <div class="dropdown-item-details"><span class="dropdown-item-title" style="color: var(--danger);">Sign Out</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       Main Application Shell (Sidebar + Content Viewports)
+       ========================================== -->
+  <div class="app-wrapper">
+    <!-- Responsive Dashboard Sidebar Navigation -->
+    <aside class="sidebar-nav" id="dashboard-sidebar">
+      <ul class="sidebar-menu" id="sidebar-menu-links">
+        <!-- Generated based on role (Student, Instructor, Admin) -->
+      </ul>
+    </aside>
+
+    <!-- Content Viewport -->
+    <main class="main-content">
+
+      <!-- ==========================================
+           1. Home Page Section
+           ========================================== -->
+      <section id="home-section" class="page-section active" style="position: relative;">
+        <!-- PixelSnow background canvas -->
+        <div id="pixel-snow-bg" class="pixel-snow-container"></div>
+        <div class="hero-section" style="position: relative; z-index: 1;">
+          <div class="hero-text">
+            <div class="hero-badge animate-fade-in-up">
+              <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Academic Excellence Platform
+            </div>
+            <h1 class="hero-title animate-fade-in-up">Student Learning Management System</h1>
+            <p class="hero-subtitle animate-fade-in-up">Learn, Practice, Track Progress, and Achieve Academic Excellence in One Platform. Get interactive feedback from advisors and collaborate on group modules.</p>
+            <div class="hero-buttons animate-fade-in-up">
+              <a href="#student-registration" class="btn btn-primary">Get Started <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></a>
+              <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <div class="illustration-circle circle-1"></div>
+            <div class="illustration-circle circle-2"></div>
+            <div class="glass-card illustration-card animate-float">
+              <i data-lucide="laptop" style="width: 80px; height: 80px; color: var(--primary); margin-bottom: 20px; opacity:0.8;"></i>
+              <h3 style="margin-bottom: 10px; font-size:1.4rem;">Interactive Courseware</h3>
+              <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Simulate real engineering laboratory uploads, dynamic multiple-choice quizzes, and performance analytics curves.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="stats-grid" id="home-stats-row" style="margin-top: 60px; position: relative; z-index: 1;">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Student Testimonials -->
+        <div style="margin-top: 80px; position: relative; z-index: 1;">
+          <h2 style="text-align: center; margin-bottom: 40px; font-size: 2rem;">Loved by Students & Faculty</h2>
+          <div class="two-col-grid" id="testimonials-row">
+            <!-- Dynamic Testimonials -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           2. Student Login Section
+           ========================================== -->
+      <section id="student-login-section" class="page-section">
+        <div class="glass-card auth-wrapper">
+          <div class="auth-header">
+            <h2>Welcome Back, Learner</h2>
+            <p>Access your classes, grades, and upcoming tasks.</p>
+          </div>
+          <div class="auth-tabs">
+            <a href="#student-login" class="auth-tab active">Student</a>
+            <a href="#instructor-login" class="auth-tab">Instructor</a>
+            <a href="#admin-login" class="auth-tab">Admin</a>
+          </div>
+          <form id="student-login-form">
+            <div class="form-group">
+              <label for="student-email">University Email</label>
+              <input type="email" id="student-email" class="form-input" placeholder="e.g. student@learnhub.edu" required value="student@learnhub.edu">
+            </div>
+            <div class="form-group">
+              <label for="student-pass">Password</label>
+              <input type="password" id="student-pass" class="form-input" required value="password123">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Login to Dashboard</button>
+          </form>
+          <div class="auth-footer">
+            Don't have an account? <a href="#student-registration">Create account</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           3. Student Registration Section
+           ========================================== -->
+      <section id="student-registration-section" class="page-section">
+        <div class="glass-card auth-wrapper">
+          <div class="auth-header">
+            <h2>Create Student Account</h2>
+            <p>Enroll in college programs and track your transcript.</p>
+          </div>
+          <form id="register-form">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="e.g. Alex Mercer" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">University Email</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="e.g. user@learnhub.edu" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-pass">Create Password</label>
+              <input type="password" id="reg-pass" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Register Account</button>
+          </form>
+          <div class="auth-footer">
+            Already have an account? <a href="#student-login">Sign in</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           4. Instructor Login Section
+           ========================================== -->
+      <section id="instructor-login-section" class="page-section">
+        <div class="glass-card auth-wrapper">
+          <div class="auth-header">
+            <h2>Faculty Portal</h2>
+            <p>Access gradebooks, note uploads, and dashboard.</p>
+          </div>
+          <div class="auth-tabs">
+            <a href="#student-login" class="auth-tab">Student</a>
+            <a href="#instructor-login" class="auth-tab active">Instructor</a>
+            <a href="#admin-login" class="auth-tab">Admin</a>
+          </div>
+          <form id="instructor-login-form">
+            <div class="form-group">
+              <label for="inst-email">Faculty Email</label>
+              <input type="email" id="inst-email" class="form-input" placeholder="e.g. s.connor@learnhub.edu" required value="s.connor@learnhub.edu">
+            </div>
+            <div class="form-group">
+              <label for="inst-pass">Password</label>
+              <input type="password" id="inst-pass" class="form-input" required value="password123">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Access Faculty Portal</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           5. Admin Login Section
+           ========================================== -->
+      <section id="admin-login-section" class="page-section">
+        <div class="glass-card auth-wrapper">
+          <div class="auth-header">
+            <h2>System Administration</h2>
+            <p>Manage courses, faculty accounts, and view global reports.</p>
+          </div>
+          <div class="auth-tabs">
+            <a href="#student-login" class="auth-tab">Student</a>
+            <a href="#instructor-login" class="auth-tab">Instructor</a>
+            <a href="#admin-login" class="auth-tab active">Admin</a>
+          </div>
+          <form id="admin-login-form">
+            <div class="form-group">
+              <label for="admin-email">Admin Username</label>
+              <input type="text" id="admin-email" class="form-input" placeholder="e.g. admin" required value="admin">
+            </div>
+            <div class="form-group">
+              <label for="admin-pass">Secure Password</label>
+              <input type="password" id="admin-pass" class="form-input" required value="adminpass">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Login to Admin Center</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           6. Courses Section
+           ========================================== -->
+      <section id="courses-section" class="page-section" style="position: relative;">
+        <!-- LightRays animated background -->
+        <div id="light-rays-bg" class="light-rays-container"></div>
+        <div class="page-title-area" style="position: relative; z-index: 1;">
+          <div>
+            <h1 class="page-title">Explore Courses</h1>
+            <p class="page-subtitle">Broaden your knowledge base with industry-relevant engineering courses.</p>
+          </div>
+        </div>
+
+        <div class="course-filters" style="position: relative; z-index: 1;">
+          <!-- Search Bar -->
+          <div class="search-wrapper">
+            <i data-lucide="search" class="search-icon-svg"></i>
+            <input type="text" class="search-input" placeholder="Search title or instructor..." oninput="handleCourseSearch(this.value)">
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-pills" style="position: relative; z-index: 1;">
+            <div class="filter-pill active" data-cat="all" onclick="filterCourseCategory('all')">All Categories</div>
+            <div class="filter-pill" data-cat="programming" onclick="filterCourseCategory('programming')">Programming</div>
+            <div class="filter-pill" data-cat="web" onclick="filterCourseCategory('web')">Web Development</div>
+            <div class="filter-pill" data-cat="ai" onclick="filterCourseCategory('ai')">Artificial Intelligence</div>
+            <div class="filter-pill" data-cat="design" onclick="filterCourseCategory('design')">UI/UX Design</div>
+          </div>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="courses-grid" id="courses-grid-box" style="position: relative; z-index: 1;">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           7. Assignments Section
+           ========================================== -->
+      <section id="assignments-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Course Assignments</h1>
+            <p class="page-subtitle">Submit projects, track due dates, and monitor performance evaluations.</p>
+          </div>
+        </div>
+
+        <div class="glass-card" style="overflow-x: auto; padding: 24px;">
+          <table class="assignment-table">
+            <thead>
+              <tr>
+                <th>Assignment details</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Target Marks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="assignment-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           8. Quizzes Section
+           ========================================== -->
+      <section id="quizzes-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Quizzes & Evaluations</h1>
+            <p class="page-subtitle">Test your memory and core conceptual understanding of registered subjects.</p>
+          </div>
+        </div>
+
+        <div class="quizzes-grid" id="quizzes-grid-box">
+          <!-- Populate via JS -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           9. Results Section
+           ========================================== -->
+      <section id="results-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Gradebook Results</h1>
+            <p class="page-subtitle">Overview of transcript grades and evaluation cards.</p>
+          </div>
+        </div>
+
+        <div class="glass-card" style="overflow-x: auto; padding: 24px;">
+          <table class="assignment-table">
+            <thead>
+              <tr>
+                <th>Exam Name</th>
+                <th>Course</th>
+                <th>Grade</th>
+                <th>Score</th>
+                <th>Standing</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           10. Analytics Page Section
+           ========================================== -->
+      <section id="analytics-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Performance Analytics</h1>
+            <p class="page-subtitle">Track your progress dynamically with detailed visual charts.</p>
+          </div>
+        </div>
+
+        <div class="three-col-grid" style="margin-bottom: 24px;">
+          <div class="glass-card" style="padding: 24px; min-height: 280px; display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Weekly Learning Progress (Study Hours)</h3>
+            <div style="flex: 1; position: relative;">
+              <canvas id="weeklyLearningChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px; min-height: 280px; display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Monthly Class Attendance</h3>
+            <div style="flex: 1; position: relative;">
+              <canvas id="attendanceChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px; min-height: 280px; display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Quiz Performance Radar</h3>
+            <div style="flex: 1; position: relative;">
+              <canvas id="quizScoresChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="glass-card" style="padding: 24px; min-height: 280px; display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Assignment Completion Overview</h3>
+            <div style="flex: 1; position: relative; max-height:220px;">
+              <canvas id="assignmentCompletionChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px; min-height: 280px; display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Course Mastery (Target vs. Actual)</h3>
+            <div style="flex: 1; position: relative;">
+              <canvas id="courseCompletionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           11. Student Dashboard Section
+           ========================================== -->
+      <section id="student-dashboard-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Student Hub</h1>
+            <p class="page-subtitle">Manage enrollments, see calendar events, and check GPA.</p>
+          </div>
+        </div>
+
+        <!-- Student Cards stats -->
+        <div class="dashboard-stats-grid" style="margin-bottom: 24px;">
+          <div class="glass-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">ENROLLED COURSES</span>
+              <i data-lucide="book-open" style="color: var(--primary);"></i>
+            </div>
+            <h2 style="font-size: 2.2rem;" id="stud-total-courses">0</h2>
+          </div>
+          <div class="glass-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">PENDING ASSIGNMENTS</span>
+              <i data-lucide="file-text" style="color: var(--warning);"></i>
+            </div>
+            <h2 style="font-size: 2.2rem;" id="stud-pending-assignments">0</h2>
+          </div>
+          <div class="glass-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">UPCOMING QUIZZES</span>
+              <i data-lucide="award" style="color: var(--secondary);"></i>
+            </div>
+            <h2 style="font-size: 2.2rem;" id="stud-upcoming-quizzes">0</h2>
+          </div>
+          <div class="glass-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">ATTENDANCE RATE</span>
+              <i data-lucide="check-circle" style="color: var(--success);"></i>
+            </div>
+            <h2 style="font-size: 2.2rem;">96%</h2>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom: 24px;">
+          <!-- GPA Circular gauge & Learning stats -->
+          <div class="glass-card circular-progress-box">
+            <h3 class="dashboard-card-title"><i data-lucide="trending-up"></i> Academic Grade Point Average</h3>
+            <div class="circular-progress">
+              <svg>
+                <defs>
+                  <linearGradient id="gradient-prog" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--primary)" />
+                    <stop offset="100%" stop-color="var(--secondary)" />
+                  </linearGradient>
+                </defs>
+                <circle class="circular-progress-bg-circle" cx="60" cy="60" r="45" />
+                <circle class="circular-progress-fill-circle" id="stud-gpa-circle-fill" cx="60" cy="60" r="45" />
+              </svg>
+              <div class="circular-progress-text" id="stud-gpa-text">0.0</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 16px; font-weight: 500;">Excellent Performance: Top 5% of class</p>
+          </div>
+
+          <!-- Academic Calendar widget -->
+          <div class="glass-card calendar-widget" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="calendar"></i> College Academic Calendar</h3>
+            <div class="calendar-header">
+              <span id="calendar-current-month" style="font-weight: 700;">Month Year</span>
+            </div>
+            <div class="calendar-grid">
+              <div class="calendar-day-name">M</div>
+              <div class="calendar-day-name">T</div>
+              <div class="calendar-day-name">W</div>
+              <div class="calendar-day-name">T</div>
+              <div class="calendar-day-name">F</div>
+              <div class="calendar-day-name">S</div>
+              <div class="calendar-day-name">S</div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid-days">
+              <!-- June Days populated by script -->
+            </div>
+            <div id="calendar-day-details-box" class="events-list">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Select a date with indicators to show events.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly progress chart -->
+        <div class="two-col-grid">
+          <div class="glass-card" style="padding: 24px; min-height: 280px; display: flex; flex-direction: column;">
+            <h3 class="dashboard-card-title"><i data-lucide="activity"></i> Course Performance Over Time</h3>
+            <div style="flex: 1; position: relative;">
+              <canvas id="stud-progress-chart-canvas"></canvas>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="award"></i> Certified Credentials</h3>
+            <div style="display: flex; gap: 16px; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--input-bg); border-radius: var(--border-radius-sm);">
+                <i data-lucide="shield-check" style="color: var(--success); width: 32px; height: 32px;"></i>
+                <div>
+                  <h4 style="font-size: 0.9rem;">Responsive Web Foundations</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Issued by LearnHub LMS on 2026-06-15</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--input-bg); border-radius: var(--border-radius-sm);">
+                <i data-lucide="shield-check" style="color: var(--success); width: 32px; height: 32px;"></i>
+                <div>
+                  <h4 style="font-size: 0.9rem;">Python Basic Syntax Proficiency</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Issued by LearnHub LMS on 2026-06-10</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           12. Instructor Dashboard Section
+           ========================================== -->
+      <section id="instructor-dashboard-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Faculty Control Center</h1>
+            <p class="page-subtitle">Post announcements, edit curriculum, and grades.</p>
+          </div>
+        </div>
+
+        <div class="instructor-panel-grid" style="margin-bottom: 24px;">
+          <!-- Course Creator Component -->
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="plus-circle"></i> Launch New Course</h3>
+            <div class="form-group">
+              <label for="inst-new-course-title">Course Title</label>
+              <input type="text" id="inst-new-course-title" class="form-input" placeholder="e.g. Advanced Machine Learning">
+            </div>
+            <div class="form-group">
+              <label for="inst-new-course-cat">Category</label>
+              <select id="inst-new-course-cat" class="form-input" style="appearance: auto;">
+                <option value="programming">Programming</option>
+                <option value="web">Web Development</option>
+                <option value="ai">Artificial Intelligence</option>
+                <option value="design">UI/UX Design</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inst-new-course-duration">Duration (Weeks)</label>
+              <input type="number" id="inst-new-course-duration" class="form-input" placeholder="e.g. 10" value="8">
+            </div>
+            <button class="btn btn-primary" onclick="instructorAddCourse()">Generate Course Catalog</button>
+          </div>
+
+          <!-- Video / Note uploader simulation -->
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="upload-cloud"></i> Upload Lecture Resources</h3>
+            <div class="form-group">
+              <label>Lecture Notes (PDF, DOCX)</label>
+              <div class="file-upload-wrapper" style="width: 100%;">
+                <button class="btn btn-secondary btn-block"><i data-lucide="file-plus"></i> Select Notes File</button>
+                <input type="file" class="file-upload-input" onchange="instructorUploadNote()">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Video Tutorial Link (MP4, Youtube URL)</label>
+              <input type="text" class="form-input" placeholder="https://youtube.com/watch?v=..." id="inst-video-url">
+            </div>
+            <button class="btn btn-primary" onclick="instructorUploadVideo()">Distribute Syllabus</button>
+          </div>
+        </div>
+
+        <div class="instructor-panel-grid" style="margin-bottom: 24px;">
+          <!-- Assignment Creator and Quiz Creator -->
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="check-square"></i> Author Quiz</h3>
+            <div class="form-group">
+              <label for="inst-new-quiz-name">Quiz Name</label>
+              <input type="text" id="inst-new-quiz-name" class="form-input" placeholder="e.g. Midterm AI concepts">
+            </div>
+            <button class="btn btn-primary" onclick="instructorAddQuiz()">Deploy Quiz</button>
+          </div>
+
+          <!-- Student Gradebook View -->
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="users"></i> Student Analytics & Grade Approval</h3>
+            <div id="inst-student-grades-table">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor Performance Chart -->
+        <div class="glass-card" style="padding: 24px; min-height: 320px; display: flex; flex-direction: column;">
+          <h3 class="dashboard-card-title"><i data-lucide="bar-chart-2"></i> Class Grading Distributions</h3>
+          <div style="flex: 1; position: relative;">
+            <canvas id="inst-grading-chart-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           13. Admin Dashboard Section
+           ========================================== -->
+      <section id="admin-dashboard-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Admin Command Console</h1>
+            <p class="page-subtitle">Manage users, systems settings, and inspect system traffic metrics.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stats-grid" style="margin-bottom: 24px;">
+          <div class="glass-card" style="padding: 20px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">TOTAL STUDENTS</span>
+            <h2 style="font-size: 2.2rem; margin-top: 8px;">5,000+</h2>
+          </div>
+          <div class="glass-card" style="padding: 20px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">ACTIVE INSTRUCTORS</span>
+            <h2 style="font-size: 2.2rem; margin-top: 8px;">150+</h2>
+          </div>
+          <div class="glass-card" style="padding: 20px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">TOTAL COURSES ACTIVE</span>
+            <h2 style="font-size: 2.2rem; margin-top: 8px;">250+</h2>
+          </div>
+          <div class="glass-card" style="padding: 20px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight:600;">PLATFORM ACTIVE USERS</span>
+            <h2 style="font-size: 2.2rem; margin-top: 8px;">1,245</h2>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom: 24px;">
+          <!-- User Manager Console -->
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="users-2"></i> User Provisioning Console</h3>
+            <div class="form-group">
+              <label for="admin-new-user-name">Full Name</label>
+              <input type="text" id="admin-new-user-name" class="form-input" placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group">
+              <label for="admin-new-user-role">Role</label>
+              <select id="admin-new-user-role" class="form-input" style="appearance: auto;">
+                <option value="student">Student</option>
+                <option value="instructor">Instructor</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="adminCreateUser()">Create User Account</button>
+          </div>
+
+          <!-- User lists -->
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="shield-alert"></i> Active Platform User Sessions</h3>
+            <div id="admin-users-table">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Global reports stats -->
+        <div class="two-col-grid">
+          <div class="glass-card" style="padding: 24px; min-height: 300px; display: flex; flex-direction: column;">
+            <h3 class="dashboard-card-title"><i data-lucide="pie-chart"></i> User Demographics</h3>
+            <div style="flex: 1; position: relative;">
+              <canvas id="admin-activity-chart-canvas"></canvas>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px;">
+            <h3 class="dashboard-card-title"><i data-lucide="settings"></i> Platform Core Settings</h3>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem;">Maintenance Mode</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Shut down website logins for upgrades</span>
+                </div>
+                <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--input-border); padding-top: 14px;">
+                <div>
+                  <h4 style="font-size: 0.95rem;">Enable Self-Registration</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Allow guest users to create accounts</span>
+                </div>
+                <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           14. Forum Section
+           ========================================== -->
+      <section id="forum-section" class="page-section">
+        <div class="page-title-area">
+          <div>
+            <h1 class="page-title">Discussion Forum</h1>
+            <p class="page-subtitle">Connect, collaborate, and ask classmates questions.</p>
+          </div>
+        </div>
+
+        <!-- New Thread Launcher -->
+        <div class="glass-card" style="padding: 24px; margin-bottom: 24px;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Create New Topic</h3>
+          <div style="display: flex; gap: 10px; flex-direction: column;">
+            <textarea id="forum-new-title-input" class="forum-input-field" placeholder="What is on your mind? Describe your problem or announcement..."></textarea>
+            <button class="btn btn-primary" style="width: fit-content; align-self: flex-end;" onclick="addNewForumThread()">Submit Thread</button>
+          </div>
+        </div>
+
+        <!-- Forum Threads wrapper -->
+        <div class="forum-container" id="forum-posts-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           15. About Section
+           ========================================== -->
+      <section id="about-section" class="page-section">
+        <div class="glass-card" style="padding: 40px; display: flex; flex-direction: column; gap: 24px;">
+          <h1 class="page-title" style="text-align: center;">About LearnHub LMS</h1>
+          <p style="color: var(--text-secondary); line-height: 1.7; text-align: center; max-width: 800px; margin: 0 auto;">
+            LearnHub is a premium, open-source Learning Management System specifically designed for engineering universities and institutions. Our platform unifies course syllabus curation, assignment submissions, digital exams/quizzes, and interactive reporting charts into an interface inspired by Google Classroom, Udemy, and Notion.
+          </p>
+          <div class="stats-grid" style="margin-top: 24px;">
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+              <h2 style="font-size: 2rem; color: var(--primary);">2026</h2>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Year Launched</span>
+            </div>
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+              <h2 style="font-size: 2rem; color: var(--primary);">100%</h2>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Responsive Design</span>
+            </div>
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+              <h2 style="font-size: 2rem; color: var(--primary);">MIT</h2>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">License Type</span>
+            </div>
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+              <h2 style="font-size: 2rem; color: var(--primary);">Cloud</h2>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Infrastructure Ready</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           16. Contact Section
+           ========================================== -->
+      <section id="contact-section" class="page-section">
+        <div class="two-col-grid">
+          <div class="glass-card" style="padding: 32px;">
+            <h2 style="font-size: 1.8rem; margin-bottom: 12px;">Contact Support</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.9rem; line-height: 1.5;">Having login issues, registration problems, or grading concerns? Complete the ticket form and our support desk will contact you within 24 hours.</p>
+            <form onsubmit="event.preventDefault(); showSystemToast('Support ticket dispatched successfully.'); this.reset();">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" class="form-input" placeholder="e.g. user@learnhub.edu" required>
+              </div>
+              <div class="form-group">
+                <label>Problem Statement</label>
+                <textarea class="form-input" style="height: 100px; resize: none;" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Send Message</button>
+            </form>
+          </div>
+
+          <div class="glass-card" style="padding: 32px; display: flex; flex-direction: column; gap: 24px; justify-content: center;">
+            <h3 style="font-size: 1.4rem;">Campus Information</h3>
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <i data-lucide="map-pin" style="color: var(--primary); flex-shrink: 0;"></i>
+              <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 4px;">LearnHub University Headquarters</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">102 College Ave, Science and Tech District, San Francisco, CA 94103</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <i data-lucide="mail" style="color: var(--primary); flex-shrink: 0;"></i>
+              <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Email Support Desk</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">support@learnhub.edu</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <i data-lucide="phone" style="color: var(--primary); flex-shrink: 0;"></i>
+              <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Institutional Board Helpline</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">+1 (555) 019-2834</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           17. FAQ Page Section
+           ========================================== -->
+      <section id="faq-section" class="page-section">
+        <div class="glass-card" style="padding: 32px;">
+          <h1 class="page-title" style="text-align: center; margin-bottom: 24px;">Frequently Asked Questions</h1>
+          <div class="faq-list" id="faq-accordion-box">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==========================================
+       Footer Component
+       ========================================== -->
+  <footer class="glass-navbar">
+    <div class="footer-container">
+      <div class="footer-brand-info">
+        <a href="#home" class="nav-brand">
+          <div class="nav-brand-logo">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <span class="nav-brand-name">LearnHub LMS</span>
+        </a>
+        <p class="footer-subtitle">Learn, Practice, Track Progress, and Achieve Academic Excellence in One Platform. Built with robust modern frontend tools.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" aria-label="Github"><i data-lucide="github"></i></a>
+          <a href="#" class="icon-btn" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+          <a href="#" class="icon-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>System Access</h4>
+        <ul class="footer-links">
+          <li><a href="#student-login" class="footer-link">Student Login</a></li>
+          <li><a href="#instructor-login" class="footer-link">Instructor Portal</a></li>
+          <li><a href="#admin-login" class="footer-link">Admin Center</a></li>
+          <li><a href="#student-registration" class="footer-link">Register Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academic Tools</h4>
+        <ul class="footer-links">
+          <li><a href="#courses" class="footer-link">Courses Catalog</a></li>
+          <li><a href="#assignments" class="footer-link">Assignments</a></li>
+          <li><a href="#quizzes" class="footer-link">Quizzes</a></li>
+          <li><a href="#results" class="footer-link">Results Gradebook</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#about" class="footer-link">About Us</a></li>
+          <li><a href="#contact" class="footer-link">Contact Support</a></li>
+          <li><a href="#faq" class="footer-link">FAQ Helpdesk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LearnHub LMS. All rights reserved. Designed for College Academic Projects.</p>
+    </div>
+  </footer>
+
+  <!-- Include CDN Script Libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="PixelSnow.js"></script>
+  <script src="LightRays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
